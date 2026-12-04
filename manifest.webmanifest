@@ -1,0 +1,19 @@
+{
+ "name": "روسي للسياحة | فنجان قهوة",
+ "short_name": "روسي ☕",
+ "dir": "rtl",
+ "lang": "ar",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f0e4",
+ "theme_color": "#6f4e37",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

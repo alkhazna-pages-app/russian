@@ -47,11 +47,11 @@ main{padding:14px;max-width:560px;margin:0 auto}
 .score .n{font-size:44px;font-weight:800;color:#6f4e37;margin:12px 0}
 footer{text-align:center;font-size:12px;color:#b39a80;padding:16px}
 </style>
-<script src="audio.js"></script>
+<script src="audio1.js"></script><script src="audio2.js"></script>
 </head>
 <body>
 <header>
-  <div class="ver">v1</div>
+  <div class="ver">v3</div>
   <h1>☕ روسي للسياحة</h1>
   <div class="sub">فنجان قهوة · كلمات وجمل للشغل في الفنادق والسياحة</div>
 </header>
@@ -61,6 +61,7 @@ footer{text-align:center;font-size:12px;color:#b39a80;padding:16px}
 </div>
 <main>
   <div id="view-learn">
+    <div id="daily"></div>
     <div class="lesson-pick" id="lesson-pick"></div>
     <div class="hint">دوس على 🔊 أو على الكلمة علشان تسمعها</div>
     <div id="cards"></div>
@@ -72,7 +73,7 @@ footer{text-align:center;font-size:12px;color:#b39a80;padding:16px}
 </main>
 <footer>شغال من غير نت بعد أول فتحة ☕</footer>
 <script>
-const LESSONS=[{"id": "tourism", "title": "جمل السياحة", "words": [{"ru": "Здравствуйте", "ar": "أهلاً بحضرتك", "tr": "زدراستفويتي"}, {"ru": "Добро пожаловать", "ar": "أهلاً وسهلاً", "tr": "دابرو باجالافات"}, {"ru": "Доброе утро", "ar": "صباح الخير", "tr": "دابراي اوترا"}, {"ru": "Добрый вечер", "ar": "مساء الخير", "tr": "دوبري فيتشر"}, {"ru": "Как дела?", "ar": "إزيك؟ / عامل إيه؟", "tr": "كاك ديلا"}, {"ru": "Ваш паспорт, пожалуйста", "ar": "الباسبور لو سمحت", "tr": "فاش باسبارت باجالوستا"}, {"ru": "Ваша комната готова", "ar": "الأوضة جاهزة", "tr": "فاشا كومناتا جاتوفا"}, {"ru": "Завтрак от семи до десяти", "ar": "الفطار من ٧ لـ ١٠", "tr": "زافتراك ات سيمي دا ديسياتي"}, {"ru": "Приятного отдыха", "ar": "إجازة سعيدة", "tr": "بريياتنافا أوتديخا"}, {"ru": "Сколько стоит?", "ar": "بكام ده؟", "tr": "سكولكا ستويت"}, {"ru": "Это бесплатно", "ar": "ده ببلاش", "tr": "إتا بيسبلاتنا"}, {"ru": "Не проблема", "ar": "مفيش مشكلة", "tr": "ني برابليم"}, {"ru": "Подождите, пожалуйста", "ar": "لحظة لو سمحت", "tr": "باداشديتي باجالوستا"}, {"ru": "Я помогу вам", "ar": "أنا هساعد حضرتك", "tr": "يا باماجو فام"}, {"ru": "Где пляж?", "ar": "فين الشاطئ؟", "tr": "جدي بلياج"}, {"ru": "Автобус в аэропорт", "ar": "أوتوبيس المطار", "tr": "أفتوبوس ف إيرابورت"}, {"ru": "Хорошего дня", "ar": "يوم سعيد", "tr": "خروشيفا دنيا"}, {"ru": "До свидания", "ar": "مع السلامة", "tr": "دا سفيدانيا"}]}, {"id": "l2", "title": "مراجعة الدرس ٢", "words": [{"ru": "жираф", "ar": "زرافة", "tr": "جيراف"}, {"ru": "зонт", "ar": "شمسية", "tr": "زونت"}, {"ru": "игра", "ar": "لعبة", "tr": "إجرا"}, {"ru": "йога", "ar": "يوجا", "tr": "يوجا"}, {"ru": "кот", "ar": "قطة", "tr": "كوت"}, {"ru": "лампа", "ar": "لمبة", "tr": "لامبا"}, {"ru": "молоко", "ar": "لبن", "tr": "مالاكو"}]}, {"id": "l6", "title": "الدرس ٦", "words": [{"ru": "привет", "ar": "أهلاً", "tr": "بريفيت"}, {"ru": "спасибо", "ar": "شكراً", "tr": "سباسيبا"}, {"ru": "пока", "ar": "مع السلامة", "tr": "باكا"}, {"ru": "хорошо", "ar": "كويس", "tr": "خَرَشو"}, {"ru": "книга", "ar": "كتاب", "tr": "كنيجا"}, {"ru": "школа", "ar": "مدرسة", "tr": "شكولا"}, {"ru": "город", "ar": "مدينة", "tr": "جورَد"}]}, {"id": "l7", "title": "الدرس ٧", "words": [{"ru": "да", "ar": "أيوه", "tr": "دا"}, {"ru": "нет", "ar": "لا", "tr": "نيت"}, {"ru": "друг", "ar": "صديق", "tr": "دروك"}, {"ru": "хлеб", "ar": "عيش", "tr": "خليب"}, {"ru": "кофе", "ar": "قهوة", "tr": "كوفي"}, {"ru": "музыка", "ar": "موسيقى", "tr": "موزيكا"}, {"ru": "мир", "ar": "سلام", "tr": "مير"}]}];
+const LESSONS=[{"title": "جمل السياحة", "words": [{"ru": "Здравствуйте", "ar": "أهلاً بحضرتك", "tr": "زدراستفويتي"}, {"ru": "Добро пожаловать", "ar": "أهلاً وسهلاً", "tr": "دابرو باجالافات"}, {"ru": "Доброе утро", "ar": "صباح الخير", "tr": "دابراي اوترا"}, {"ru": "Добрый вечер", "ar": "مساء الخير", "tr": "دوبري فيتشر"}, {"ru": "Как дела?", "ar": "إزيك؟ / عامل إيه؟", "tr": "كاك ديلا"}, {"ru": "Ваш паспорт, пожалуйста", "ar": "الباسبور لو سمحت", "tr": "فاش باسبارت باجالوستا"}, {"ru": "Ваша комната готова", "ar": "الأوضة جاهزة", "tr": "فاشا كومناتا جاتوفا"}, {"ru": "Завтрак от семи до десяти", "ar": "الفطار من ٧ لـ ١٠", "tr": "زافتراك ات سيمي دا ديسياتي"}, {"ru": "Приятного отдыха", "ar": "إجازة سعيدة", "tr": "بريياتنافا أوتديخا"}, {"ru": "Сколько стоит?", "ar": "بكام ده؟", "tr": "سكولكا ستويت"}, {"ru": "Это бесплатно", "ar": "ده ببلاش", "tr": "إتا بيسبلاتنا"}, {"ru": "Не проблема", "ar": "مفيش مشكلة", "tr": "ني برابليم"}, {"ru": "Подождите, пожалуйста", "ar": "لحظة لو سمحت", "tr": "باداشديتي باجالوستا"}, {"ru": "Я помогу вам", "ar": "أنا هساعد حضرتك", "tr": "يا باماجو فام"}, {"ru": "Где пляж?", "ar": "فين الشاطئ؟", "tr": "جدي بلياج"}, {"ru": "Автобус в аэропорт", "ar": "أوتوبيس المطار", "tr": "أفتوبوس ف إيرابورت"}, {"ru": "Хорошего дня", "ar": "يوم سعيد", "tr": "خروشيفا دنيا"}, {"ru": "До свидания", "ar": "مع السلامة", "tr": "دا سفيدانيا"}]}, {"title": "مراجعة الدرس ٢", "words": [{"ru": "жираф", "ar": "زرافة", "tr": "جيراف"}, {"ru": "зонт", "ar": "شمسية", "tr": "زونت"}, {"ru": "игра", "ar": "لعبة", "tr": "إجرا"}, {"ru": "йога", "ar": "يوجا", "tr": "يوجا"}, {"ru": "кот", "ar": "قطة", "tr": "كوت"}, {"ru": "лампа", "ar": "لمبة", "tr": "لامبا"}, {"ru": "молоко", "ar": "لبن", "tr": "مالاكو"}]}, {"title": "الدرس ٦", "words": [{"ru": "привет", "ar": "أهلاً", "tr": "بريفيت"}, {"ru": "спасибо", "ar": "شكراً", "tr": "سباسيبا"}, {"ru": "пока", "ar": "مع السلامة", "tr": "باكا"}, {"ru": "хорошо", "ar": "كويس", "tr": "خَرَشو"}, {"ru": "книга", "ar": "كتاب", "tr": "كنيجا"}, {"ru": "школа", "ar": "مدرسة", "tr": "شكولا"}, {"ru": "город", "ar": "مدينة", "tr": "جورَد"}]}, {"title": "الدرس ٧", "words": [{"ru": "да", "ar": "أيوه", "tr": "دا"}, {"ru": "нет", "ar": "لا", "tr": "نيت"}, {"ru": "друг", "ar": "صديق", "tr": "دروك"}, {"ru": "хлеб", "ar": "عيش", "tr": "خليب"}, {"ru": "кофе", "ar": "قهوة", "tr": "كوفي"}, {"ru": "музыка", "ar": "موسيقى", "tr": "موزيكا"}, {"ru": "мир", "ar": "سلام", "tr": "مير"}]}];
 let curLesson=0, curQuizLesson=-1, quiz=[], qi=0, score=0, answered=false;
 const players={};
 function play(ru){
@@ -103,6 +104,12 @@ function renderCards(){
     c.onclick=()=>play(w.ru);
     el.appendChild(c);
   });
+}
+function renderDaily(){
+  const all=allWords(); const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);
+  const w=all[day%all.length]; const el=document.getElementById('daily');
+  el.innerHTML='<div class="card" style="background:#fff7e0;border:2px dashed #c9a583"><button class="play">🔊</button><div class="mid"><div class="tr">⭐ جملة النهارده</div><div class="tr">'+w.tr+'</div><div class="ar">'+w.ar+'</div></div><div class="ru">'+w.ru+'</div></div>';
+  el.querySelector('.card').onclick=()=>play(w.ru);
 }
 function quizWords(){
   if(curQuizLesson<0){ return LESSONS.flatMap(l=>l.words); }
@@ -139,10 +146,10 @@ function renderQ(){
   const q=document.createElement('div');
   q.innerHTML='<div class="bar"><span>سؤال '+(qi+1)+' من '+quiz.length+'</span><span>صح: '+score+'</span></div>'+
     '<div class="qcard"><div>يعني إيه بالعربي؟</div><div class="ru">'+w.ru+'</div><div class="tr">'+w.tr+'</div>'+
-    '<button class="play" style="margin:6px auto" onclick="play(\''+w.ru+'\')">🔊</button></div>'+
+    '<button class="play" id="qplay" style="margin:6px auto">🔊</button></div>'+
     '<div class="opts">'+opts.map(o=>'<button data-ru="'+o.ru+'">'+o.ar+'</button>').join('')+'</div>'+
     '<button class="big" id="next" style="display:none" onclick="qi++;renderQ()">اللي بعده ⬅</button>';
-  el.innerHTML=''; el.appendChild(q);
+  el.innerHTML=''; el.appendChild(q); q.querySelector('#qplay').onclick=()=>play(w.ru);
   play(w.ru);
   q.querySelectorAll('.opts button').forEach(b=>{
     b.onclick=()=>{
@@ -156,7 +163,7 @@ function renderQ(){
     };
   });
 }
-renderLessonPick(); renderCards(); renderQuizPick(); startQuiz();
+renderDaily(); renderLessonPick(); renderCards(); renderQuizPick(); startQuiz();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
 </body>
